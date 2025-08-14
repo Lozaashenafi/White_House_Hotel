@@ -1,0 +1,122 @@
+﻿@model cms.Models.ViewModel.RoomTypeViewModel
+
+@{
+    ViewBag.Title = "Edit Room Type";
+}
+
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="fw-bold mb-4">Edit Room Type</h3>
+
+                    @using (Html.BeginForm("EditRoomType", "Room", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Name, new { @class = "control-label" })
+                                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Description, new { @class = "control-label" })
+                                    @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = "4" })
+                                    @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Price, new { @class = "control-label" })
+                                    @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number" })
+                                    @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.NumberOfPeople, new { @class = "control-label" })
+                                    @Html.TextBoxFor(m => m.NumberOfPeople, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(m => m.NumberOfPeople, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <label class="control-label">Amenities</label>
+                                    <div class="form-check">
+                                        @Html.CheckBoxFor(m => m.Breakfast, new { @class = "form-check-input" })
+                                        @Html.LabelFor(m => m.Breakfast, "Breakfast Included", new { @class = "form-check-label" })
+                                    </div>
+                                    <div class="form-check">
+                                        @Html.CheckBoxFor(m => m.FreeWifi, new { @class = "form-check-input" })
+                                        @Html.LabelFor(m => m.FreeWifi, "Free Wifi", new { @class = "form-check-label" })
+                                    </div>
+                                    <div class="form-check">
+                                        @Html.CheckBoxFor(m => m.TwinBed, new { @class = "form-check-input" })
+                                        @Html.LabelFor(m => m.TwinBed, "Twin Bed", new { @class = "form-check-label" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Image1" class="control-label">Image 1</label>
+                                    <div>
+                                        @if (!string.IsNullOrEmpty(Model.Image1Url))
+                                        {
+                                            <figure style="width: 80px;" class="imagecheck-figure">
+                                                <img src="@Model.Image1Url" alt="Image 1" class="imagecheck-image" />
+                                            </figure>
+                                           
+                                        }
+                                    </div>
+                                    @Html.TextBoxFor(m => m.Image1, new { type = "file", @class = "form-control", accept = "image/*" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="Image2" class="control-label">Image 2</label>
+                                    <div>
+                                        @if (!string.IsNullOrEmpty(Model.Image2Url))
+                                        {
+                                            <figure style="width: 80px;" class="imagecheck-figure">
+                                                <img src="@Model.Image2Url" alt="Image 2" class="imagecheck-image" />
+                                            </figure>
+                                           
+                                        }
+                                    </div>
+                                    @Html.TextBoxFor(m => m.Image2, new { type = "file", @class = "form-control", accept = "image/*" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="Image3" class="control-label">Image 3</label>
+                                    <div>
+                                        @if (!string.IsNullOrEmpty(Model.Image3Url))
+                                        {
+                                            <figure style="width: 80px;" class="imagecheck-figure">
+                                                <img  src="@Model.Image3Url" alt="Image 3" class="imagecheck-image" />
+                                            </figure>
+                                            
+                                        }
+                                    </div>
+                                    @Html.TextBoxFor(m => m.Image3, new { type = "file", @class = "form-control", accept = "image/*" })
+                                </div>
+
+                                <div class="form-group mt-4">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    @Html.ActionLink("Cancel", "RoomTypeList", null, new { @class = "btn btn-secondary" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

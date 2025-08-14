@@ -1,0 +1,65 @@
+﻿@model cms.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Register";
+}
+
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h2>@ViewBag.Title</h2>
+                    @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { role = "form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <h4>Create a new account.</h4>
+                        <hr />
+                        @Html.ValidationSummary("", new { @class = "text-danger" })
+
+                        <!-- Email -->
+                        <div class="form-group row">
+                            <label asp-for="Email" class="col-md-4 col-form-label">Email</label>
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group row position-relative">
+                            <label asp-for="Password" class="col-md-4 col-form-label">Password</label>
+                            <div class="col-md-8">
+                                @Html.PasswordFor(m => m.Password, new { @class = "form-control", id = "passwordInput" })
+                                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-group row position-relative">
+                            <label asp-for="ConfirmPassword" class="col-md-4 col-form-label">Confirm Password</label>
+                            <div class="col-md-8">
+                                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", id = "confirmPasswordInput" })
+                                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <!-- Submit Button Row -->
+                        <div class="row mt-4">
+                            <div class="col-md-6"></div>
+                            <div class="col-md-6">
+                                <input type="submit" value="Register" class="btn btn-info btn-fw" />
+                                <button type="button" class="btn btn-primary btn-border" onclick="window.history.back();">Cancel</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

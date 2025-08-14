@@ -1,0 +1,44 @@
+﻿@{
+    ViewBag.Title = "AddService";
+}
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="fw-bold mb-4">Add New Service</h3>
+                    <form action="/Services/AddService" method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Title" class="control-label">Title</label>
+                                    <input name="Title" id="Title" class="form-control" />
+                                    <span class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="Description" class="control-label">Description</label>
+                                    <textarea name="Description" id="Description" rows="4" class="form-control"></textarea>
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Image" class="control-label">Image</label>
+                                    <label class="form-text text-muted">Recommended size: 500 x 550 px</label>
+                                    <input name="Image" id="Image" class="form-control" type="file" accept="image/*" />
+                                    <span class="text-danger"></span>
+                                </div>
+                                <div class="form-group mt-4">
+                                    <input type="submit" value="Save" class="btn btn-info btn-fw" />
+                                    <button type="button" class="btn btn-secondary" onclick="window.history.back();">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+</div>

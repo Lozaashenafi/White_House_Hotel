@@ -1,0 +1,471 @@
+﻿@{
+    Layout = "~/Views/Shared/_homeLayout.cshtml";
+}
+@model cms.Models.ViewModel.HomeVM
+<!-- Kenburns Slider -->
+<aside class="kenburns-section"
+       id="kenburnsSliderContainer"
+       data-overlay-dark="5">
+    <div class="kenburns-inner h-100">
+        <div class="v-middle caption text-center">
+            <div class="container">
+                <div class="row justify-content-center h-100">
+                    <div class="col-lg-8 col-md-12">
+                        <span>
+                            <i class="star-rating"></i>
+                            <i class="star-rating"></i>
+                            <i class="star-rating"></i>
+                        </span>
+                        <h4>Welcome to white house hotel</h4>
+                        <h1>The Best three-Star Luxury Hotel</h1>
+                        <div class="butn-light mt-30 mb-30">
+                            <a><span>Explore More</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- button scroll -->
+    <a data-scroll-nav="1" class="mouse smoothscroll">
+        <span class="mouse-icon">
+            <span class="mouse-wheel"></span>
+        </span>
+    </a>
+</aside>
+<!-- About -->
+
+<section class="about section-padding bg-white" data-scroll-index="1">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="sub-title border-bot-light">Welcome to</div>
+            </div>
+            <div class="col-md-9">
+                <div class="section-title">@Model.AboutUs.Title</div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <p>@Model.AboutUs.Description</p>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="row g-3">
+                            <div class="col-6 text-end">
+                                <img class="img-fluid rounded w-75 wow zoomIn"
+                                     data-wow-delay="0.1s"
+                                     src="@Model.AboutUs.Image1Url"
+                                     style="margin-top: 25%" />
+                            </div>
+                            <div class="col-6 text-start">
+                                <img class="img-fluid rounded w-100 wow zoomIn"
+                                     data-wow-delay="0.3s"
+                                     src="@Model.AboutUs.Image2Url" />
+                            </div>
+                            <div class="col-6 text-end">
+                                <img class="img-fluid rounded w-50 wow zoomIn"
+                                     data-wow-delay="0.5s"
+                                     src="@Model.AboutUs.Image3Url" />
+                            </div>
+                            <div class="col-6 text-start">
+                                <img class="img-fluid rounded w-75 wow zoomIn"
+                                     data-wow-delay="0.7s"
+                                     src="@Model.AboutUs.Image4Url" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rooms -->
+<section class="room4 section-padding">
+    <div class="container">
+        <div class="row mb-30">
+            <div class="col-md-3">
+                <div class="sub-title border-bot-light">Discover</div>
+            </div>
+            <div class="col-md-9">
+                <div class="section-title">Rooms <span>&amp;</span> Suites</div>
+                <p>
+                    we offer a range of comfortable rooms and suites to suit your
+                    needs. Whether you're traveling alone, with family, or for
+                    business, we have the perfect space for you. Choose from a variety
+                    of room sizes and styles, each designed to provide a relaxing and
+                    enjoyable stay.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="owl-carousel owl-theme">
+                    @foreach (var room in Model.RoomTypes)
+                    {
+                        <div class="rooms3 mb-30">
+                            <div class="room-img">
+                                <img src="@room.Image1Url" alt="" class="w-100" />
+                            </div>
+                            <div class="room-header">
+                                <h3 class="room-label">@room.Name</h3>
+                            </div>
+                            <div class="room-wrap">
+                                <div class="room-cont">
+                                    <h4 class="room-title"><a>@room.Name</a></h4>
+                                    <p class="room-text">
+                                        @room.Description
+                                    </p>
+                                    <div class="row room-facilities mb-30">
+                                        <div class="col-md-6">
+                                            <ul>
+
+                                                <li><i class="flaticon-group"></i>@room.NumberOfPeople Persons</li>
+                                                @if (room.FreeWifi == true)
+                                                {
+                                                    <li><i class="flaticon-wifi"></i> Free Wifi</li>
+                                                }
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul>
+                                                @if (room.BreackFast == true)
+                                                {
+                                                    <li><i class="flaticon-breakfast"></i> Breakfast</li>
+                                                }
+                                                @if (room.TwinBed == true)
+                                                {
+                                                    <li><i class="flaticon-bed"></i> Twin Bed</li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="room-actions">
+                                    <span class="price">@room.Price <i>/ per night</i></span>
+                                   
+                                    <a href="@Url.Action("RoomDetail", "Room", new { id = room.Id })" class="icon-btn">
+                                        <i class="ti-angle-right"></i>
+                                    </a>
+
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Promo Video -->
+<section class="video-wrapper video section-padding bg-img bg-fixed"
+         data-overlay-dark="5"
+         data-background="/Content/Root/img/1.jpg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-12 text-center">
+                <span>
+                    <i class="star-rating"></i><i class="star-rating"></i><i class="star-rating"></i>
+                </span>
+                <div class="section-subtitle">
+                    <span>Patara Resort & Spa Hotel</span>
+                </div>
+                <div class="section-title">
+                    <span>Hotel Promotional Video</span>
+                </div>
+            </div>
+        </div>
+        <div class="row"></div>
+    </div>
+</section>
+<!-- Amenities -->
+<section class="amenities section-padding">
+    <div class="container">
+        <div class="row mb-30">
+            <div class="col-md-3">
+                <div class="sub-title border-bot-light">Our Services</div>
+            </div>
+            <div class="col-md-9">
+                <div class="section-title">Hotel Amenities</div>
+                <p>
+                    we offer a variety of amenities to ensure your stay is comfortable
+                    and enjoyable. Our goal is to provide you with everything you
+                    need, whether you're here for business or leisure.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="owl-carousel owl-theme">
+                    <div class="item">
+                        <span class="number">01</span>
+                        <div class="icon"><i class="flaticon-world"></i></div>
+                        <h5><a>Pick Up &amp; Drop</a></h5>
+                        <p>
+                            We offer a convenient Pick Up & Drop service for easy travel
+                            to and from Airport.
+                        </p>
+                    </div>
+                    <div class="item">
+                        <span class="number">02</span>
+                        <div class="icon"><i class="flaticon-car"></i></div>
+                        <h5><a>ParDeluxe Space</a></h5>
+                        <p>
+                            we provide safe and secure parDeluxe space for all our guests.
+                        </p>
+                    </div>
+                    <div class="item">
+                        <span class="number">03</span>
+                        <div class="icon"><i class="flaticon-bed"></i></div>
+                        <h5><a>Room Service</a></h5>
+                        <p>
+                            Enjoy the comfort of dining in your room with our convenient
+                            Room Service.
+                        </p>
+                    </div>
+                    <div class="item">
+                        <span class="number">04</span>
+                        <div class="icon"><i class="flaticon-wifi"></i></div>
+                        <h5><a>Fibre Internet</a></h5>
+                        <p>
+                            Free Wi-Fi is available throughout the hotel, including in all
+                            rooms.
+                        </p>
+                    </div>
+                    <div class="item">
+                        <span class="number">05</span>
+                        <div class="icon"><i class="flaticon-breakfast"></i></div>
+                        <h5><a>Breakfast</a></h5>
+                        <p>
+                            each morning for a delightful breakfast to fuel your
+                            adventures in Addis Ababa!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Testiominals -->
+<section class="testimonials">
+    <div class="background bg-img bg-fixed section-padding pb-0"
+         data-background="/Content/Root/img/3.jpg"
+         data-overlay-dark="4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h3 class="sub-title border-bot-dark">Testiominals</h3>
+                </div>
+                <div class="col-md-8">
+                    <div class="section-title whte">What Client's Say?</div>
+                    <div class="testimonials-box">
+                        <div class="owl-carousel owl-theme">
+                            <div class="item">
+                                <span>
+                                    <i class="star-rating"></i>
+                                    <i class="star-rating"></i>
+                                    <i class="star-rating"></i>
+                                </span>
+                                <h5>
+                                    "I had a wonderful stay at White House Addis Hotel! The
+                                    staff was incredibly friendly and helpful, maDeluxe me
+                                    feel right at home. The rooms were clean and comfortable,
+                                    and the breakfast was delicious with plenty of options.
+                                    The location is perfect for exploring Addis Ababa. I
+                                    highly recommend this hotel!"
+                                </h5>
+                                <div class="info">
+                                    <div class="author-img">
+                                        <img src="img/team/images.png" alt="" />
+                                    </div>
+                                    <div class="cont">
+                                        <h6>Tamerat gugsa</h6>
+                                        <span>Customer Review</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="item">
+                                <span>
+                                    <i class="star-rating"></i>
+                                    <i class="star-rating"></i>
+                                    <i class="star-rating"></i>
+                                </span>
+                                <h5>
+                                    "My experience at White House Addis Hotel was fantastic!
+                                    The service was exceptional, and the staff went above and
+                                    beyond to ensure I had everything I needed. The room was
+                                    spacious and well-equipped, and I loved the complimentary
+                                    breakfast. It’s conveniently located near the airport and
+                                    major attractions. I’ll definitely be returning!"
+                                </h5>
+                                <div class="info">
+                                    <div class="author-img">
+                                        <img src="img/team/images.png" alt="" />
+                                    </div>
+                                    <div class="cont">
+                                        <h6>Amare taye</h6>
+                                        <span>Customer Review</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Services -->
+<section class="services2 section-padding" data-scroll-index="1">
+    <div class="container">
+        <div class="row mb-30">
+            <div class="col-md-3">
+                <div class="sub-title border-bot-light">Discover</div>
+            </div>
+            <div class="col-md-9">
+                <div class="section-title">Our Services</div>
+                <p>
+                    we are dedicated to providing you with a range of services to make
+                    your stay as enjoyable and convenient as possible.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="owl-carousel owl-theme">
+                    <div class="services2 left">
+                        <figure>
+                            <img src="/Content/Root/img/restaurant/0224k12000ady8lbs7685_W_1280_853_R5.png"
+                                 alt=""
+                                 class="img-fluid" />
+                        </figure>
+                        <div class="caption padding-left">
+                            <h4><a>Restaurant &amp; Bar</a></h4>
+                            <p>
+                                Our Restaurant & Bar offers a delightful dining experience
+                                for all guests. Enjoy a variety of options in a warm and
+                                inviting atmosphere
+                            </p>
+                        </div>
+                    </div>
+                    <div class="services2">
+                        <figure>
+                            <img src="/Content/Root/img/restaurant/0224712000ady8lpr5B17_W_1280_853_R5.png"
+                                 alt=""
+                                 class="img-fluid" />
+                        </figure>
+                        <div class="caption padding-left">
+                            <h4><a>Span & Wellness</a></h4>
+                            <p>
+                                We focus on helping you relax and feel refreshed. Our Spa &
+                                Wellness services provide a peaceful escape to make your
+                                stay even better.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="services2 left">
+                        <figure>
+                            <img src="/Content/Root/img/spa/2.jpg" alt="" class="img-fluid" />
+                        </figure>
+                        <div class="caption padding-left">
+                            <h4><a>Fitness Club</a></h4>
+                            <p>
+                                Whether you're maintaining your routine or looDeluxe to try
+                                something new, our Fitness Club is here to support your
+                                wellness journey!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="services2">
+                        <figure>
+                            <img src="/Content/Root/img/restaurant/hair-lounge-salon.jpg"
+                                 alt=""
+                                 class="img-fluid" />
+                        </figure>
+                        <div class="caption padding-left">
+                            <h4><a>Hair Salon</a></h4>
+                            <p>
+                                Our Hair Salon features expert stylists and offers a full
+                                range of services, including haircuts, styling, coloring,
+                                and treatments, to help you look and feel your best.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- BooDeluxe Search -->
+<section class="section-padding bg-img bg-fixed"
+         data-overlay-dark="3"
+         data-background="/Content/Root/img/5.png">
+    <div class="container">
+        <div class="booDeluxe-inner clearfix">
+            <form action="#" class="form1 clearfix">
+                <div class="col1 c1">
+                    <div class="input1_wrapper border-l border-b border-t border-r">
+                        <label>Check in</label>
+                        <div class="input1_inner">
+                            <input type="text"
+                                   class="form-control input datepicker"
+                                   placeholder="Check in" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col1 c2">
+                    <div class="input1_wrapper border-l border-b border-t border-r">
+                        <label>Check out</label>
+                        <div class="input1_inner">
+                            <input type="text"
+                                   class="form-control input datepicker"
+                                   placeholder="Check out" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col2 c3">
+                    <div class="select1_wrapper border-l border-b border-t border-r">
+                        <label>Adults</label>
+                        <div class="select1_inner">
+                            <select class="select2 select" style="width: 100%">
+                                <option value="1">1 Adult</option>
+                                <option value="2">2 Adults</option>
+                                <option value="3">3 Adults</option>
+                                <option value="4">4 Adults</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col2 c4">
+                    <div class="select1_wrapper border-l border-b border-t border-r">
+                        <label>Children</label>
+                        <div class="select1_inner">
+                            <select class="select2 select" style="width: 100%">
+                                <option value="1">Children</option>
+                                <option value="1">1 Child</option>
+                                <option value="2">2 Children</option>
+                                <option value="3">3 Children</option>
+                                <option value="4">4 Children</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col2 c5">
+                    <div class="select1_wrapper border-l border-b border-t border-r">
+                        <label>Rooms</label>
+                        <div class="select1_inner">
+                            <select class="select2 select" style="width: 100%">
+                                <option value="1">1 Room</option>
+                                <option value="2">2 Rooms</option>
+                                <option value="3">3 Rooms</option>
+                                <option value="4">4 Rooms</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col3 c6">
+                    <button type="submit" class="btn-form1-submit">Check Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

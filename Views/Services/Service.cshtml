@@ -1,0 +1,135 @@
+﻿@model IEnumerable<cms.Models.Service>
+@{
+    Layout = "~/Views/Shared/_homeLayout.cshtml";
+}
+
+@{
+    ViewBag.Title = "Service";
+}
+
+<!-- Header Banner -->
+<div class="banner-header section-padding valign bg-img bg-fixed bg-position-bottom"
+     data-overlay-dark="5"
+     data-background="/Content/Root/img/slider/banner.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center caption">
+                <h4>Discover What We Offer</h4>
+                <h1>Our Services</h1>
+            </div>
+        </div>
+    </div>
+    <!-- button scroll -->
+    <a data-scroll-nav="1" class="mouse smoothscroll">
+        <span class="mouse-icon"> <span class="mouse-wheel"></span> </span>
+    </a>
+</div>
+
+<!-- Amenities -->
+<section class="amenities section-padding">
+    <div class="container">
+        <div class="row mb-30">
+            <div class="col-md-3">
+                <div class="sub-title border-bot-light">Our Services</div>
+            </div>
+            <div class="col-md-9">
+                <div class="section-title">Hotel Amenities</div>
+                <p>
+                    we offer a variety of amenities to ensure your stay is comfortable
+                    and enjoyable. Our goal is to provide you with everything you
+                    need, whether you're here for business or leisure.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="owl-carousel owl-theme">
+                    <div class="item">
+                        <span class="number">01</span>
+                        <div class="icon"><i class="flaticon-world"></i></div>
+                        <h5><a>Pick Up &amp; Drop</a></h5>
+                        <p>
+                            We offer a convenient Pick Up & Drop service for easy travel
+                            to and from Airport.
+                        </p>
+                    </div>
+                    <div class="item">
+                        <span class="number">02</span>
+                        <div class="icon"><i class="flaticon-car"></i></div>
+                        <h5><a>ParDeluxe Space</a></h5>
+                        <p>
+                            we provide safe and secure parDeluxe space for all our guests.
+                        </p>
+                    </div>
+                    <div class="item">
+                        <span class="number">03</span>
+                        <div class="icon"><i class="flaticon-bed"></i></div>
+                        <h5><a>Room Service</a></h5>
+                        <p>
+                            Enjoy the comfort of dining in your room with our convenient
+                            Room Service.
+                        </p>
+                    </div>
+                    <div class="item">
+                        <span class="number">04</span>
+                        <div class="icon"><i class="flaticon-wifi"></i></div>
+                        <h5><a>Fibre Internet</a></h5>
+                        <p>
+                            Free Wi-Fi is available throughout the hotel, including in all
+                            rooms.
+                        </p>
+                    </div>
+                    <div class="item">
+                        <span class="number">05</span>
+                        <div class="icon"><i class="flaticon-breakfast"></i></div>
+                        <h5><a>Breakfast</a></h5>
+                        <p>
+                            each morning for a delightful breakfast to fuel your
+                            adventures in Addis Ababa!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="services2 section-padding" data-scroll-index="1">
+    <div class="container">
+        <div class="row mb-30">
+            <div class="col-md-3">
+                <div class="sub-title border-bot-light">Discover</div>
+            </div>
+            <div class="col-md-9">
+                <div class="section-title">Our Services</div>
+                <p>
+                    we are dedicated to providing you with a range of services to make
+                    your stay as enjoyable and convenient as possible.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="owl-carousel owl-theme">
+                    @foreach (var service in Model)
+                    {
+                        <div class="services2">
+                            <figure>
+                                <img src="@service.ImageUrl"
+                                     alt=""
+                                     class="img-fluid" />
+                            </figure>
+                            <div class="caption padding-left">
+                                <h4><a>@service.Title</a></h4>
+                                <p>
+                                  @service.Description
+                                </p>
+                            </div>
+                        </div>
+                    }
+                    </div>
+            </div>
+        </div>
+    </div>
+</section>

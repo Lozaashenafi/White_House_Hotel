@@ -1,0 +1,389 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Nebel Dental</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Fonts and icons -->
+    <script src="~/Scripts/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+        WebFont.load({
+            google: { families: ["Public Sans:300,400,500,600,700"] },
+            custom: {
+                families: [
+                    "Font Awesome 5 Solid",
+                    "Font Awesome 5 Regular",
+                    "Font Awesome 5 Brands",
+                    "simple-line-icons",
+                ],
+                urls: ["/Admin/assets/css/fonts.min.css"],
+            },
+            active: function () {
+                sessionStorage.fonts = true;
+            },
+        });
+    </script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="~/Content/css/site.css" />
+    <link rel="stylesheet" href="~/Content/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Content/css/plugins.min.css" />
+    <link rel="stylesheet" href="~/Content/css/kaiadmin.min.css" />
+
+    <!-- CSS Just for demo purpose, don't include it in your project -->
+    <link rel="stylesheet" href="~/Content/css/demo.css" />
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar" data-background-color="dark">
+            <div class="sidebar-logo">
+                <!-- Logo Header -->
+                <div class="logo-header" data-background-color="dark">
+                    <a style="color: #0094ff" asp-action="Index" asp-controller="Admin" class="mt-4">
+                        <img src="~/Content/img/photo_2024-09-23_16-09-06.jpg" style="width: 90px">
+                    </a>
+                    <div class="nav-toggle">
+                        <button class="btn btn-toggle toggle-sidebar">
+                            <i class="gg-menu-right"></i>
+                        </button>
+                        <button class="btn btn-toggle sidenav-toggler">
+                            <i class="gg-menu-left"></i>
+                        </button>
+                    </div>
+                    <button class="topbar-toggler more">
+                        <i class="gg-more-vertical-alt"></i>
+                    </button>
+                </div>
+                <!-- End Logo Header -->
+            </div>
+            <div class="sidebar-wrapper scrollbar scrollbar-inner">
+                <div class="sidebar-content">
+                    <ul class="nav nav-secondary">
+                        <li class="nav-item ">
+                            <a href="@Url.Action("Index", "Home")" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+                        <li class="nav-section">
+                            <span class="sidebar-mini-icon">
+                                <i class="fa fa-ellipsis-h"></i>
+                            </span>
+                            <h4 class="text-section">navigation</h4>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#base">
+                                <i class="fa-solid fa-users"></i>
+                                <p>User Management</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="base">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="@Url.Action("Register", "Account")" >
+                                            <span class="sub-item">Register</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#maps">
+                                <i class="fa-solid fa-server"></i>
+                                <p>Services</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="maps">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="@Url.Action("AddService", "Services")">
+                                            <span class="sub-item">Add New Services </span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("ServiceList", "Services")">
+                                            <span class="sub-item">Services List</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#Blog">
+                                <i class="fa-solid fa-server"></i>
+                                <p>Rooms</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="Blog">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="@Url.Action( "AddNewRoom","Room")">
+                                            <span class="sub-item">Add New Room</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("RoomList","Room")">
+                                            <span class="sub-item">Room List</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li> <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#Blog12">
+                                <i class="fa-solid fa-server"></i>
+                                <p>Booking</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="Blog12">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="@Url.Action( "Booking","Bookings")">
+                                            <span class="sub-item">Book a Room</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("RoomList","Room")">
+                                            <span class="sub-item">Room List</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li> 
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#Blog9">
+                                <i class="fa-solid fa-server"></i>
+                                <p>RoomType</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="Blog9">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="@Url.Action("AddRoomType","Room")">
+                                            <span class="sub-item">Add New Room Type</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("RoomTypeList","Room")">
+                                            <span class="sub-item">Room Type List</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("Messages", "Contacts")">
+                                <i class="fa-solid fa-address-book"></i>
+                                <p>Contact Messages</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-action="Testimonial" asp-controller="Testimonial">
+                                <i class="fa-solid fa-star"></i>
+                                <p>Testimonial</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("Index", "AboutUs")">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <p>About Us</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("AddBanner", "Banners")">
+                                <i class="fa-solid fa-image"></i>
+                                <p>Banner</p>
+                            </a>
+                        </li>
+                       
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- End Sidebar -->
+        <div class="main-panel">
+            <div class="main-header">
+                <div class="main-header-logo">
+                    <!-- Logo Header -->
+                    <div class="logo-header" data-background-color="dark">
+                        <h1 b-lhpmfa93nu="">
+                            <a style="color: #0094ff" href="/">
+                                <img src="/Content/img/nebellogo.jpg" style="width: 90px">
+                                NE<span b-lhpmfa93nu="" style="color: #0c2c7d">BE</span>L
+                            </a>
+                        </h1>
+                        <div class="nav-toggle">
+                            <button class="btn btn-toggle toggle-sidebar">
+                                <i class="gg-menu-right"></i>
+                            </button>
+                            <button class="btn btn-toggle sidenav-toggler">
+                                <i class="gg-menu-left"></i>
+                            </button>
+                        </div>
+                        <button class="topbar-toggler more">
+                            <i class="gg-more-vertical-alt"></i>
+                        </button>
+                    </div>
+                    <!-- End Logo Header -->
+                </div>
+                <!-- Navbar Header -->
+                <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                    <div class="container-fluid">
+                        <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                            <li class="nav-item topbar-icon dropdown hidden-caret d-flex d-lg-none">
+                                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                                   aria-expanded="false" aria-haspopup="true">
+                                    <i class="fa fa-search"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-search animated fadeIn">
+                                    <form class="navbar-left navbar-form nav-search">
+                                        <div class="input-group">
+                                            <input type="text" placeholder="Search ..." class="form-control" />
+                                        </div>
+                                    </form>
+                                </ul>
+                            </li>
+                            <li class="nav-item topbar-icon dropdown hidden-caret">
+                                <a asp-action="ContactUsList" asp-controller="ContactUs" id="messageDropdown"
+                                   role="button" aria-haspopup="true">
+                                    <i class="fa fa-envelope"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item topbar-user dropdown hidden-caret">
+                                <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#"
+                                   aria-expanded="false">
+                                    <div class="avatar-sm">
+                                        <img src="/Content/img/profile.jpg" alt="..."
+                                             class="avatar-img rounded-circle" />
+                                    </div>
+                                    <span class="profile-username">
+                                        <span class="op-7">Hi,</span>
+
+                                    </span>
+
+                                </a>
+                                <ul class="dropdown-menu dropdown-user animated fadeIn">
+                                    <div class="dropdown-user-scroll scrollbar-outer">
+                                    <li>
+                                        <div class="user-box">
+                                            <div class="avatar-lg">
+                                                <img src="/Content/img/profile.jpg" alt="image profile"
+                                                     class="avatar-img rounded" />
+                                            </div>
+                                            <div class="u-text">
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item" href="@Url.Action("ResetPassword", "Account")">
+                                            Change
+                                            Password
+                                        </a>
+                                        <div class="dropdown-divider"></div>
+                                        @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item">Logout</button>
+                                        }
+                                    </li>
+                    </div>
+                    </ul>
+                    </li>
+                    </ul>
+            </div>
+            </nav>
+
+            <!-- End Navbar -->
+        </div>
+        <div class="container">
+            @RenderBody()
+        </div>
+        <footer class="footer">
+            <span style="font-family: Poppins; font-size: 16px">
+                © Nebel Dental | Powered by C-Tech
+                Technologies
+            </span>
+        </footer>
+    </div>
+
+
+    <script src="~/Scripts/js/jquery-3.6.3.min.js"></script>
+    <!--   Core JS Files   -->
+    <script src="~/Scripts/js/core/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/js/core/popper.min.js"></script>
+    <script src="~/Scripts/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="~/Scripts/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Chart JS -->
+    <script src="~/Scripts/js/plugin/chart.js/chart.min.js"></script>
+
+    <!-- jQuery Sparkline -->
+    <script src="~/Scripts/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
+
+    <!-- Chart Circle -->
+    <script src="~/Scripts/js/plugin/chart-circle/circles.min.js"></script>
+
+    <!-- Datatables -->
+    <script src="~/Scripts/js/plugin/datatables/datatables.min.js"></script>
+
+    <!-- Bootstrap Notify -->
+    <script src="~/Scripts/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
+
+    <!-- jQuery Vector Maps -->
+    <script src="~/Scripts/js/plugin/jsvectormap/jsvectormap.min.js"></script>
+    <script src="~/Scripts/js/plugin/jsvectormap/world.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="~/Scripts/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="~/Scripts/js/kaiadmin.min.js"></script>
+
+    <!-- Kaiadmin DEMO methods, don't include it in your project! -->
+    <script src="~/Scripts/js/setting-demo.js"></script>
+    <script src="~/Scripts/js/demo.js"></script>
+    <script>
+        $("#lineChart").sparkline([102, 109, 120, 99, 110, 105, 115], {
+            type: "line",
+            height: "70",
+            width: "100%",
+            lineWidth: "2",
+            lineColor: "#177dff",
+            fillColor: "rgba(23, 125, 255, 0.14)",
+        });
+
+        $("#lineChart2").sparkline([99, 125, 122, 105, 110, 124, 115], {
+            type: "line",
+            height: "70",
+            width: "100%",
+            lineWidth: "2",
+            lineColor: "#f3545d",
+            fillColor: "rgba(243, 84, 93, .14)",
+        });
+
+        $("#lineChart3").sparkline([105, 103, 123, 100, 95, 105, 115], {
+            type: "line",
+            height: "70",
+            width: "100%",
+            lineWidth: "2",
+            lineColor: "#ffa534",
+            fillColor: "rgba(255, 165, 52, .14)",
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+
+</body>
+
+</html>

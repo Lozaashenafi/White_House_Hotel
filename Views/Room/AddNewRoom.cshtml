@@ -1,0 +1,51 @@
+﻿@model cms.Models.ViewModel.RoomViewModel
+
+@{
+    ViewBag.Title = "Add Room";
+}
+
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="fw-bold mb-4">Add New Room</h3>
+                    @using (Html.BeginForm("AddNewRoom", "Room", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(model => model.RoomNumber, "Room Number", new { @class = "control-label" })
+                            @Html.TextBoxFor(model => model.RoomNumber, new { @class = "form-control", placeholder = "Enter Room Number" })
+                            @Html.ValidationMessageFor(model => model.RoomNumber, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(model => model.RoomFloor, "Room Floor", new { @class = "control-label" })
+                            @Html.TextBoxFor(model => model.RoomFloor, new { @class = "form-control", placeholder = "Enter Room Floor" })
+                            @Html.ValidationMessageFor(model => model.RoomFloor, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-4">
+                            @Html.LabelFor(model => model.RoomTypeId, "Room Type", new { @class = "control-label" })
+                            @Html.DropDownListFor(model => model.RoomTypeId, Model.RoomTypes, "Select Room Type", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.RoomTypeId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-info">Save</button>
+                            <button type="button" class="btn btn-secondary" onclick="window.history.back();">Cancel</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval") <!-- For client-side validation -->
+}

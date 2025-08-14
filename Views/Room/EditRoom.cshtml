@@ -1,0 +1,37 @@
+﻿@model cms.Models.ViewModel.RoomViewModel
+
+@{
+    ViewBag.Title = "Edit Room";
+}
+
+<h2>Edit Room</h2>
+
+@using (Html.BeginForm("EditRoom", "Room", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.ID)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.RoomNumber, "Room Number")
+        @Html.TextBoxFor(model => model.RoomNumber, new { @class = "form-control", placeholder = "Enter Room Number" })
+        @Html.ValidationMessageFor(model => model.RoomNumber, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.RoomFloor, "Room Floor")
+        @Html.TextBoxFor(model => model.RoomFloor, new { @class = "form-control", placeholder = "Enter Room Floor" })
+        @Html.ValidationMessageFor(model => model.RoomFloor, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.RoomTypeId, "Room Type")
+        @Html.DropDownListFor(model => model.RoomTypeId, new SelectList(Model.RoomTypes, "Value", "Text"), "Select Room Type", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.RoomTypeId, "", new { @class = "text-danger" })
+    </div>
+
+    <!-- Optional: Display a validation message for the hidden ID field -->
+    @Html.ValidationMessageFor(model => model.ID, "", new { @class = "text-danger" })
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="@Url.Action("RoomList", "Room")" class="btn btn-secondary">Cancel</a>
+}

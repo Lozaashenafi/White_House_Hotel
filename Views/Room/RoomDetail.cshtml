@@ -1,0 +1,138 @@
+﻿@model cms.Models.RoomType
+
+@{
+    Layout = "~/Views/Shared/_homeLayout.cshtml";
+    ViewBag.Title = Model.Name + " Details";
+}
+
+<!-- Rooom Details -->
+<div class="room-details2 section-padding valign bg-img bg-fixed"
+     data-overlay-dark="7"
+     data-background="/Content/Root/img/slider/6.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="wrap">
+                    <figure>
+                        <div class="owl-carousel owl-theme">
+                            <div class="img">
+                                <img src="@Model.Image1Url" alt="@Model.Name" />
+                            </div>
+                            <div class="img">
+                                <img src="@Model.Image2Url" alt="@Model.Name" />
+                            </div>
+                            <div class="img">
+                                <img src="@Model.Image3Url" alt="@Model.Name" />
+                            </div>
+                        </div>
+                    </figure>
+                    <div class="caption">
+                        <div class="title white mb-10">@Model.Name</div>
+                        <span>
+                            <i class="star-rating"></i>
+                            <i class="star-rating"></i>
+                            <i class="star-rating"></i>
+                            <i class="star-rating"></i>
+                            <i class="star-rating"></i>
+                        </span>
+                        <p>@Model.Description</p>
+                        <div class="row">
+                            <div class="col col-md-6">
+                                <ul class="list-unstyled list mb-4">
+                                    <li>
+                                        <div class="icon">
+                                            <span class="flaticon-group"></span>
+                                        </div>
+                                        <div class="text">
+                                            <p>@Model.NumberOfPeople Persons</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="icon">
+                                            <span class="flaticon-wifi"></span>
+                                        </div>
+                                        <div class="text">
+                                            <p>@(Model.FreeWifi ? "Free Wifi" : "No Wifi")</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col col-md-6">
+                                <ul class="list-unstyled list mb-4">
+                                    <li>
+                                        <div class="icon">
+                                            <span class="flaticon-breakfast"></span>
+                                        </div>
+                                        <div class="text">
+                                            <p>@(Model.BreackFast ? "Breakfast Included" : "No Breakfast")</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="icon">
+                                            <span class="flaticon-bed"></span>
+                                        </div>
+                                        <div class="text">
+                                            <p>@(Model.TwinBed ? "Twin Bed" : "Single Bed")</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Room Content -->
+<section class="room-details1 section-padding" data-scroll-index="1">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <p class="mb-30">@Model.Description</p>
+                <h6>Check-in / Check-out</h6>
+                <p>Check-in from 3:00 PM - anytime, check-out before noon.</p>
+                <h6>Pets</h6>
+                <p>Pets not allowed</p>
+            </div>
+            <div class="col-md-3 offset-md-1">
+                <h6>Amenities</h6>
+                <ul class="list-unstyled page-list mb-30">
+                    <li>
+                        <div class="page-list-icon">
+                            <span class="flaticon-group"></span>
+                        </div>
+                        <div class="page-list-text">
+                            <p>@Model.NumberOfPeople Persons</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="page-list-icon">
+                            <span class="flaticon-wifi"></span>
+                        </div>
+                        <div class="page-list-text">
+                            <p>@(Model.FreeWifi ? "Free Wifi" : "No Wifi")</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="page-list-icon">
+                            <span class="flaticon-breakfast"></span>
+                        </div>
+                        <div class="page-list-text">
+                            <p>@(Model.BreackFast ? "Breakfast" : "No Breakfast")</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="page-list-icon">
+                            <span class="flaticon-bed"></span>
+                        </div>
+                        <div class="page-list-text">
+                            <p>@(Model.TwinBed ? "Twin Bed" : "Single Bed")</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

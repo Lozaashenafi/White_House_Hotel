@@ -1,0 +1,88 @@
+﻿
+@model cms.Models.ViewModel.RoomTypeViewModel
+
+@{
+    ViewBag.Title = "Add Room Type";
+}
+
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="fw-bold mb-4">Add New Room Type</h3>
+                    <form asp-action="AddRoomType" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Name" class="control-label">Name</label>
+                                    <input name="Name" class="form-control" />
+                                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="Description" class="control-label">Description</label>
+                                    <textarea name="Description" id="Description" rows="4" class="form-control"></textarea>
+                                    <span class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="Price" class="control-label">Price</label>
+                                    <input name="Price" id="Price" type="number" class="form-control" />
+                                    <span class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="NumberOfPeople" class="control-label">Number of People</label>
+                                    <input name="NumberOfPeople" id="NumberOfPeople" class="form-control" />
+                                    <span class="text-danger"></span>
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label class="control-label">Amenities</label>
+                                  
+                                    <div class="form-check">
+                                        @Html.CheckBoxFor(model => model.Breakfast, new { @class = "form-check-input" })
+                                        @Html.LabelFor(model => model.Breakfast, "Breakfast Included", new { @class = "form-check-label" })
+                                    </div>
+                                    <div class="form-check">
+                                        @Html.CheckBoxFor(model => model.FreeWifi, new { @class = "form-check-input" })
+                                        @Html.LabelFor(model => model.FreeWifi, "Free Wifi", new { @class = "form-check-label" })
+                                    </div>
+                                    <div class="form-check">
+                                        @Html.CheckBoxFor(model => model.TwinBed, new { @class = "form-check-input" })
+                                        @Html.LabelFor(model => model.TwinBed, "Twin Bed", new { @class = "form-check-label" })
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Image1" class="control-label">Image 1</label>
+                                    <label class="form-text text-muted">Recommended size: 500 x 550 px</label>
+                                    <input name="Image1" id="Image1" class="form-control" type="file" accept="image/*" />
+                                    <span class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="Image2" class="control-label">Image 2</label>
+                                    <input name="Image2" id="Image2" class="form-control" type="file" accept="image/*" />
+                                    <span class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="Image3" class="control-label">Image 3</label>
+                                    <input name="Image3" id="Image3" class="form-control" type="file" accept="image/*" />
+                                    <span class="text-danger"></span>
+                                </div>
+                                <div class="form-group mt-4">
+                                    <input type="submit" value="Save" class="btn btn-info btn-fw" />
+                                    <button type="button" class="btn btn-secondary" onclick="window.history.back();">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+</div>

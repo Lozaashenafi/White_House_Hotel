@@ -1,0 +1,54 @@
+﻿@model cms.Models.RoomType
+
+@{
+    ViewBag.Title = "Room Type Details";
+}
+
+<div class="container">
+    <div class="page-inner">
+        <div class="page-header">
+            <h3 class="fw-bold mb-3">@Model.Name</h3>
+            <ul class="breadcrumbs mb-3">
+                <li class="nav-home">
+                    <a href="#">
+                        <i class="icon-home"></i>
+                    </a>
+                </li>
+                <li class="separator">
+                    <i class="icon-arrow-right"></i>
+                </li>
+                <li class="nav-item">
+                    <a href="@Url.Action("RoomTypeList", "Room")">Room Types</a>
+                </li>
+                <li class="separator">
+                    <i class="icon-arrow-right"></i>
+                </li>
+                <li class="nav-item">
+                    <a href="#">Details</a>
+                </li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="text-center" style="display:flex">
+                    <img src="@Model.Image1Url" alt="Room Type Image" class="img-fluid" style="width:30%" />
+                    <img src="@Model.Image2Url" alt="Room Type Image" class="img-fluid" style="width:30%"  />
+                    <img src="@Model.Image3Url" alt="Room Type Image" class="img-fluid" style="width:30%"  />
+                </div>
+                <h4>Description</h4>
+                <p>@Model.Description</p>
+                <h4>Price</h4>
+                <p>@Model.Price.ToString("C")</p>
+                <h4>Number of People</h4>
+                <p>@Model.NumberOfPeople</p>
+                <h4>Amenities</h4>
+                <ul>
+                    <li>@(Model.BreackFast ? "Breakfast included" : "No breakfast")</li>
+                    <li>@(Model.FreeWifi ? "Free WiFi available" : "No WiFi")</li>
+                    <li>@(Model.TwinBed ? "Twin beds available" : "No twin beds")</li>
+                </ul>
+                <a href="@Url.Action("RoomTypeList", "Room")" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

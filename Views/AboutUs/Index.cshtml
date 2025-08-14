@@ -1,0 +1,86 @@
+﻿@model cms.Models.ViewModel.AboutUsViewModel
+
+@{
+    ViewBag.Title = "About Us";
+}
+
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="fw-bold mb-4">Current About Us</h3>
+
+                    @if (ViewBag.AboutUsData != null)
+                    {
+                        <div class="about-us-item">
+                            <h4>@ViewBag.AboutUsData.Title</h4>
+                            <p>@ViewBag.AboutUsData.Description</p>
+                            <div style="display:flex">
+                                <figure style="width: 80px;" class="imagecheck-figure"> <img src="@ViewBag.AboutUsData.Image1Url" alt="Image 1" class="imagecheck-image" /></figure>
+                                <figure style="width: 80px;" class="imagecheck-figure"><img src="@ViewBag.AboutUsData.Image2Url" alt="Image 2" class="imagecheck-image" /></figure>
+                                <figure style="width: 80px;" class="imagecheck-figure">  <img src="@ViewBag.AboutUsData.Image3Url" alt="Image 3" class="imagecheck-image" /></figure>
+                                <figure style="width: 80px;" class="imagecheck-figure"> <img src="@ViewBag.AboutUsData.Image4Url" alt="Image 4" class="imagecheck-image" /></figure>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <p>No About Us information available. Please add new content below.</p>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+
+    <!-- Form to Add or Update About Us Section -->
+    <div class="row mt-4">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="fw-bold mb-4">Add / Update About Us</h3>
+                    <form action="@Url.Action("AddAboutUs", "AboutUs")" method="post" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="Title" class="control-label">Title</label>
+                            <input id="Title" name="Title" class="form-control" />
+                            <span class="text-danger">@Html.ValidationMessageFor(m => m.Title)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="Description" class="control-label">Description</label>
+                            <textarea id="Description" name="Description" rows="4" class="form-control"></textarea>
+                            <span class="text-danger">@Html.ValidationMessageFor(m => m.Description)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="ImageFile1" class="control-label"><strong>Image 1</strong> (height: 535px, width: 480px)</label>
+                            <input id="ImageFile1" name="ImageFile1" type="file" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label for="ImageFile2" class="control-label"><strong>Image 2</strong> (height: 535px, width: 480px)</label>
+                            <input id="ImageFile2" name="ImageFile2" type="file" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label for="ImageFile3" class="control-label"><strong>Image 3</strong> (height: 535px, width: 480px)</label>
+                            <input id="ImageFile3" name="ImageFile3" type="file" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label for="ImageFile4" class="control-label"><strong>Image 4</strong> (height: 535px, width: 480px)</label>
+                            <input id="ImageFile4" name="ImageFile4" type="file" class="form-control" />
+                        </div>
+                        <div class="form-group mt-4">
+                            <input type="submit" value="Save" class="btn btn-info btn-fw" />
+                            <button type="button" class="btn btn-secondary" onclick="window.history.back();">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

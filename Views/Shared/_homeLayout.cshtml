@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+          content="Welcome to White House Addis Hotel, a cozy 3-star hotel located in Bole, Addis Ababa. We offer clean, comfortable rooms with free Wi-Fi, flat-screen TVs, and friendly service for a relaxing stay." />
+    <meta name="keywords"
+          content="White House Addis Hotel, hotel in Addis Ababa, 3-star hotel, Bole hotels, clean hotel rooms, free Wi-Fi, comfortable hotel, Ethiopia hotels, affordable accommodation Addis Ababa" />
+    <meta name="author" content="White House Addis Hotel" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title"
+          content="White House Addis Hotel | Cozy 3-Star Hotel in Bole, Addis Ababa" />
+    <meta property="og:description"
+          content="Enjoy clean, comfortable rooms, free Wi-Fi, and friendly service at White House Addis Hotel, located in Bole, Addis Ababa, Ethiopia." />
+    <meta property="og:image" content="URL_to_hotel_image" />
+    <meta property="og:url" content="http://whitehousehoteladdis.com/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title"
+          content="White House Addis Hotel | Cozy 3-Star Hotel in Bole, Addis Ababa" />
+    <meta name="twitter:description"
+          content="Relax in clean, comfortable rooms with free Wi-Fi and flat-screen TVs at White House Addis Hotel in Addis Ababa." />
+    <meta name="twitter:image" content="URL_to_hotel_image" />
+
+    <title>White House Addis</title>
+    <link rel="apple-touch-icon"
+          sizes="180x180"
+          href="~/Content/Root/favicon/apple-touch-icon.png" />
+    <link rel="icon"
+          type="image/png"
+          sizes="32x32"
+          href="~/Content/Root/favicon/favicon-32x32.png" />
+    <link rel="icon"
+          type="image/png"
+          sizes="16x16"
+          href="~/Content/Root/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&amp;family=Outfit:wght@300;400&amp;display=swap" />
+    <link rel="stylesheet" href="~/Content/Root/css/plugins.css" />
+    <link rel="stylesheet" href="~/Content/Root/css/style.css" />
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader-bg"></div>
+    <div id="preloader">
+        <div id="preloader-status">
+            <div class="preloader-position loader"><span></span></div>
+        </div>
+    </div>
+    <!-- Progress scroll totop -->
+    <div class="progress-wrap cursor-pointer">
+        <svg class="progress-circle svg-content"
+             width="100%"
+             height="100%"
+             viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <!-- Menu -->
+    <div class="patara-wrap">
+        <div class="patara-wrap-inner">
+            <nav class="patara-menu">
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "Home")">Home </a>
+                    </li>
+                    <li><a href="@Url.Action("About", "AboutUs")">About</a></li>
+                    <li>
+                        <a href="@Url.Action("Rooms", "Room")">Rooms &amp; Suites</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Service", "Services")">Services</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Contacts", "Contacts")">Contact Us</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="patara-menu-footer">
+                <div class="reservation">
+                    <a>
+                        <div class="icon d-flex justify-content-center align-items-center">
+                            <i class="flaticon-call"></i>
+                        </div>
+                        <div class="call">
+                            Reservation<br /><span>0116674133/34</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Logo & Menu Burger -->
+    <div class="patara-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Menu Burger -->
+                <div class="col-3 col-md-1 text-right patara-wrap-burger-wrap">
+                    <a class="patara-nav-toggle patara-js-patara-nav-toggle"><i></i></a>
+                </div>
+                <!-- Logo -->
+                <div class="col-6 col-md-10 text-center patara-logo-wrap">
+                    <a  href="@Url.Action("Index", "Home")" class="patara-logo">
+                        <img style="width: 90px; height: 40px"
+                             src="/Content/Root/img/photo_2024-09-23_16-09-06.jpg"
+                             alt="" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    @RenderBody()
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 mb-30">
+                        <div class="sub-title border-footer-light whte"
+                             style="border-bottom: 1px solid #fff">
+                            Contact Us!
+                        </div>
+                    </div>
+                    <div class="col-md-4 offset-md-1">
+                        <div class="item">
+                            <h3>Get in touch</h3>
+                            <p>
+                                Cameroon Street Around Bole Medhanialem Area, Addis Ababa
+                                Ethiopia
+                            </p>
+                            <p class="phone">0116674133/34</p>
+                            <p class="phone">0911575023</p>
+                            <p class="mail">whitehousehotelcontact@gmail.com</p>
+                            <div class="social mt-2">
+                                <a><i class="ti-twitter"></i></a>
+                                <a><i class="ti-instagram"></i></a>
+                                <a><i class="ti-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="item">
+                            <h3>Rooms & Suites</h3>
+                            <ul class="footer-explore-list list-unstyled">
+                                <li><a href="room-details.html">Deluxe</a></li>
+                                <li><a href="room-details2.html">Standard</a></li>
+                                <li><a href="room-details3.html">Single Bed</a></li>
+                                <li><a href="room-details4.html">Twin</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-6">
+                        <p>
+                            © 2024 White House Addis Hotel; All rights reserved. Powered by
+                            <a href="http://www.ctech.et/" target="_blank">C-Tech</a>.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 col-md-6">
+                        <p class="right"><a>Terms &amp; Conditions</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- jQuery -->
+    <script src="~/Scripts/Root/js/jquery-3.6.3.min.js"></script>
+    <script src="~/Scripts/Root/js/jquery-migrate-3.0.0.min.js"></script>
+    <script src="~/Scripts/Root/js/modernizr-2.6.2.min.js"></script>
+    <script src="~/Scripts/Root/js/imagesloaded.pkgd.min.js"></script>
+    <script src="~/Scripts/Root/js/jquery.isotope.v3.0.2.js"></script>
+    <script src="~/Scripts/Root/js/pace.js"></script>
+    <script src="~/Scripts/Root/js/popper.min.js"></script>
+    <script src="~/Scripts/Root/js/bootstrap.min.js"></script>
+    <script src="~/Scripts/Root/js/scrollIt.min.js"></script>
+    <script src="~/Scripts/Root/js/jquery.waypoints.min.js"></script>
+    <script src="~/Scripts/Root/js/owl.carousel.min.js"></script>
+    <script src="~/Scripts/Root/js/jquery.stellar.min.js"></script>
+    <script src="~/Scripts/Root/js/jquery.magnific-popup.js"></script>
+    <script src="~/Scripts/Root/js/YouTubePopUp.js"></script>
+    <script src="~/Scripts/Root/js/select2.js"></script>
+    <script src="~/Scripts/Root/js/datepicker.js"></script>
+    <script src="~/Scripts/Root/js/smooth-scroll.min.js"></script>
+    <script src="~/Scripts/Root/js/wow.min.js"></script>
+    <script src="~/Scripts/Root/js/vegas.slider.min.js"></script>
+    <script src="~/Scripts/Root/js/custom.js"></script>
+    <!-- Vegas Background Slideshow (vegas.slider kenburns) -->
+    <script>
+        $(document).ready(function () {
+            $("#kenburnsSliderContainer").vegas({
+                slides: [
+                    {
+                        src: "/Content/Root/img/5.png",
+                    },
+                    {
+                        src: "/Content/Root/img/2.png",
+                    },
+                    {
+                        src: "/Content/Root/img/3.jpg",
+                    },
+                    {
+                        src: "/Content/Root/img/4.jpg",
+                    },
+                    {
+                        src: "/Content/Root/img/1.jpg",
+                    },
+                ],
+                overlay: true,
+                transition: "fade2",
+                animation: "kenburnsUpRight",
+                transitionDuration: 1000,
+                delay: 10000,
+                animationDuration: 20000,
+            });
+        });
+    </script>
+</body>
+</html>

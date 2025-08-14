@@ -1,0 +1,53 @@
+﻿@model cms.Models.ViewModel.ServiceViewModel
+@{
+    ViewBag.Title = "EditService";
+}
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="fw-bold mb-4">Edit Service</h3>
+                    <form action="/Services/EditService" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="Id" value="@Model.Id" />
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Title" class="control-label">Title</label>
+                                    <input name="Title" class="form-control" value="@Model.Title" />
+                                    <span class="text-danger">@Html.ValidationMessage("Title")</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="Description" class="control-label">Description</label>
+                                    <textarea rows="4" name="Description" class="form-control">@Model.Description</textarea>
+                                    <span class="text-danger">@Html.ValidationMessage("Description")</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                {
+                                    <div class="mb-3">
+                                        <label>Current Image</label>
+                                        <img src="@Url.Content(Model.ImageUrl)" alt="Current Service Image" class="img-fluid" style="max-width: 100%; height: auto;" />
+                                    </div>
+                                }
+                                <div class="form-group">
+                                    <label for="Image" class="control-label">New Image</label>
+                                    <label class="form-text text-muted">Recommended size: 500 x 550 px</label>
+                                    <input name="Image" class="form-control" type="file" accept="image/*" />
+                                    <span class="text-danger">@Html.ValidationMessage("Image")</span>
+                                </div>
+                                <div class="form-group mt-4">
+                                    <input type="submit" value="Save Changes" class="btn btn-info btn-fw" />
+                                    <button type="button" class="btn btn-secondary" onclick="window.history.back();">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+</div>

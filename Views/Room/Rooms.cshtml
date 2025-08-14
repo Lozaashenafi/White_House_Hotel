@@ -1,0 +1,102 @@
+﻿@model IEnumerable<cms.Models.ViewModel.RoomTypeViewModel>
+
+@{
+    Layout = "~/Views/Shared/_homeLayout.cshtml";
+}
+
+@{
+    ViewBag.Title = "Rooms";
+}
+<!-- Header Banner -->
+<div class="banner-header section-padding valign bg-img bg-fixed bg-position-bottom"
+     data-overlay-dark="5"
+     data-background="/Content/Root/img/slider/banner.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center caption">
+                <h4>Experience Comfort</h4>
+                <h1>Our Rooms</h1>
+            </div>
+        </div>
+    </div>
+    <!-- button scroll -->
+    <a href="#" data-scroll-nav="1" class="mouse smoothscroll">
+        <span class="mouse-icon"> <span class="mouse-wheel"></span> </span>
+    </a>
+</div>
+<!-- Rooms -->
+<section class="room4 section-padding">
+    <div class="container">
+        <div class="row mb-30">
+            <div class="col-md-3">
+                <div class="sub-title border-bot-light">Discover</div>
+            </div>
+            <div class="col-md-9">
+                <div class="section-title">Rooms <span>&amp;</span> Suites</div>
+                <p>
+                    we offer a range of comfortable rooms and suites to suit your
+                    needs. Whether you're traveling alone, with family, or for
+                    business, we have the perfect space for you. Choose from a variety
+                    of room sizes and styles, each designed to provide a relaxing and
+                    enjoyable stay.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="owl-carousel owl-theme">
+                    @foreach (var room in Model)
+                    {
+                        <div class="rooms3 mb-30">
+                            <div class="room-img">
+                                <img src="@room.Image1Url" alt="" class="w-100" />
+                            </div>
+                            <div class="room-header">
+                                <h3 class="room-label">@room.Name</h3>
+                            </div>
+                            <div class="room-wrap">
+                                <div class="room-cont">
+                                    <h4 class="room-title">
+                                        <a href="#">@room.Name</a>
+                                    </h4>
+                                    <p class="room-text">
+                                        @room.Description
+                                    </p>
+                                    <div class="row room-facilities mb-30">
+                                        <div class="col-md-6">
+                                            <ul>
+                                                <li><i class="flaticon-group"></i> @room.NumberOfPeople</li>
+                                                @if (room.FreeWifi)
+                                                {
+                                                    <li><i class="flaticon-wifi"></i> Free Wifi</li>
+}
+                                                @if (room.TwinBed)
+                                                {
+                                                    <li><i class="flaticon-bed"></i> Twin Bed</li>
+}
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul>
+                                                @if (room.Breakfast)
+                                                {
+                                                    <li><i class="flaticon-breakfast"></i> Breakfast</li>
+}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="room-actions">
+                                    <span class="price">$@room.Price <i>/ per night</i></span>
+                                    <a href="@Url.Action("RoomDetail", "Room", new { id = room.Id })" class="icon-btn">
+                                        <i class="ti-angle-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

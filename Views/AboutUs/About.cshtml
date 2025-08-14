@@ -1,0 +1,72 @@
+﻿@model cms.Models.ViewModel.AboutUsVM
+@{
+    Layout = "~/Views/Shared/_homeLayout.cshtml";
+}
+@{
+    ViewBag.Title = "About";
+}
+
+<!-- Header Banner -->
+<div class="banner-header section-padding valign bg-img bg-fixed bg-position-bottom"
+     data-overlay-dark="5"
+     data-background="/Content/Root/img/slider/banner.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 caption text-center">
+                <h4>Get to Know Us</h4>
+                <h1>About Our Restaurant</h1>
+            </div>
+        </div>
+    </div>
+    <!-- button scroll -->
+    <a href="#" data-scroll-nav="1" class="mouse smoothscroll">
+        <span class="mouse-icon"> <span class="mouse-wheel"></span> </span>
+    </a>
+</div>
+<!-- About -->
+<section class="about section-padding bg-white" data-scroll-index="1">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="sub-title border-bot-light">Welcome to</div>
+            </div>
+            <div class="col-md-9">
+                <div class="section-title">@Model.Title</div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <p>
+                           @Model.Description
+                        </p>
+                        <!-- Rating -->
+                        <div class="ratting-point mt-30 mb-30"></div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="row g-3">
+                            <div class="col-6 text-end">
+                                <img class="img-fluid rounded w-75 wow zoomIn"
+                                     data-wow-delay="0.1s"
+                                     src="@Model.Image1Url"
+                                     style="margin-top: 25%" />
+                            </div>
+                            <div class="col-6 text-start">
+                                <img class="img-fluid rounded w-100 wow zoomIn"
+                                     data-wow-delay="0.3s"
+                                     src="@Model.Image2Url" />
+                            </div>
+                            <div class="col-6 text-end">
+                                <img class="img-fluid rounded w-50 wow zoomIn"
+                                     data-wow-delay="0.5s"
+                                     src="@Model.Image3Url" />
+                            </div>
+                            <div class="col-6 text-start">
+                                <img class="img-fluid rounded w-75 wow zoomIn"
+                                     data-wow-delay="0.7s"
+                                     src="@Model.Image4Url" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
